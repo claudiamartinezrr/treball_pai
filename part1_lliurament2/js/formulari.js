@@ -1,37 +1,31 @@
 'use strict';
 
-/* =========================================================
-   Recicla bé, Barcelona · Part 1 · Formulari (VERSIÓ INICIAL)
-   Lliurament 2: estructura i algunes validacions.
-   Sense expressions regulars: es comprova caràcter a caràcter.
-   ========================================================= */
 
 const formulari = document.getElementById('formulari');
 
-// Camps que ja tenen validació (la resta queda pendent, vegeu TODO al final)
+// Camps que ja tenen validació 
 const CAMPS_VALIDATS = ['nom', 'edat', 'codiPostal', 'correu'];
 
 
-/* ---------- Funcions auxiliars ---------- */
 
-// Retorna true si el caràcter és un dígit (0-9)
+//  true si el caràcter és un dígit (0-9)
 function esDigit(caracter) {
   return caracter >= '0' && caracter <= '9';
 }
 
-// Retorna true si el caràcter és una lletra (amb accents inclosos)
+//  true si el caràcter és una lletra (amb accents inclosos)
 function esLletra(caracter) {
   return caracter.toLowerCase() !== caracter.toUpperCase();
 }
 
-// Treu espais repetits: "  maria   ruiz " -> "maria ruiz"
+// treu espais repetits: "  maria   ruiz " -> "maria ruiz"
 function netejaEspais(text) {
   return text.split(' ').filter(function (paraula) {
     return paraula !== '';
   }).join(' ');
 }
 
-// Posa en majúscula la primera lletra de cada paraula
+// majúscula la primera lletra de cada paraula
 function capitalitzaNom(text) {
   return netejaEspais(text.trim()).split(' ').map(function (paraula) {
     return paraula.charAt(0).toUpperCase() + paraula.slice(1).toLowerCase();
@@ -39,7 +33,7 @@ function capitalitzaNom(text) {
 }
 
 
-/* ---------- Validadors (retornen el missatge d'error, o '' si és correcte) ---------- */
+/* retornen el missatge d'error, o '' si és correcte*/
 
 function validaNom() {
   const text = netejaEspais(document.getElementById('nom').value.trim());
@@ -100,9 +94,8 @@ const validadors = {
 };
 
 
-/* ---------- Mostrar errors ---------- */
 
-// Valida un camp, mostra (o esborra) el seu missatge i retorna true si és vàlid
+// valida camp, mostra (o esborra) el seu missatge i retorna true si és vàlid
 function valida(id) {
   const missatge = validadors[id]();
   const camp = document.getElementById(id);
@@ -114,12 +107,11 @@ function valida(id) {
 }
 
 
-/* ---------- Esdeveniments ---------- */
 
 CAMPS_VALIDATS.forEach(function (id) {
   const camp = document.getElementById(id);
 
-  // En sortir del camp es valida (el nom, a més, es posa en majúscules)
+  // es valida camp en surtir  (el nom, a més, es posa en majúscules)
   camp.addEventListener('blur', function () {
     if (id === 'nom') {
       camp.value = capitalitzaNom(camp.value);
@@ -127,13 +119,13 @@ CAMPS_VALIDATS.forEach(function (id) {
     valida(id);
   });
 
-  // El desplegable es valida en canviar l'opció
+  // es valida en canviar l'opció
   camp.addEventListener('change', function () {
     valida(id);
   });
 });
 
-// Botons de mostrar / amagar la contrasenya
+// botons contrasenya 
 document.querySelectorAll('.mostra-text').forEach(function (boto) {
   boto.addEventListener('click', function () {
     const camp = document.getElementById(boto.dataset.objectiu);
@@ -143,7 +135,7 @@ document.querySelectorAll('.mostra-text').forEach(function (boto) {
   });
 });
 
-// Enviar: de moment només es comproven els camps ja programats
+//es comproven nomes els camps ja provats
 formulari.addEventListener('submit', function (esdeveniment) {
   esdeveniment.preventDefault();
   CAMPS_VALIDATS.forEach(function (id) {
