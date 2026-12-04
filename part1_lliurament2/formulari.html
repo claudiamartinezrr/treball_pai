@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crea el teu compte · Recicla bé, Barcelona</title>
+
+  <!-- **Carrega les fonts del disseny i, si no estan disponibles o no hi ha internet, fa servir les fonts alternatives del CSS.**) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/formulari.css">
+</head>
+<body>
+
+  <!--Franja amb els colors dels contenidors de Barcelona -->
+  <div class="tapes" aria-hidden="true">
+    <span class="tapa tapa-blau"></span>
+    <span class="tapa tapa-groc"></span>
+    <span class="tapa tapa-verd"></span>
+    <span class="tapa tapa-marro"></span>
+    <span class="tapa tapa-gris"></span>
+  </div>
+
+  <main class="pagina">
+
+    <!-- Columna esquerra -->
+    <section class="presentacio" aria-labelledby="titol-web">
+      <h1 id="titol-web">Recicla bé, Barcelona</h1>
+      <p class="intro">
+        Crea el teu compte i rep el calendari de recollida del teu barri i consells
+        per no equivocar-te mai de contenidor.
+      </p>
+
+      <h2 class="subtitol">Cinc contenidors, cinc colors</h2>
+      <dl class="contenidors">
+        <div class="contenidor">
+          <dt><span class="mostra tapa-blau" aria-hidden="true"></span>Blau</dt>
+          <dd>Paper i cartró</dd>
+        </div>
+        <div class="contenidor">
+          <dt><span class="mostra tapa-groc" aria-hidden="true"></span>Groc</dt>
+          <dd>Envasos de plàstic, llaunes i brics</dd>
+        </div>
+        <div class="contenidor">
+          <dt><span class="mostra tapa-verd" aria-hidden="true"></span>Verd</dt>
+          <dd>Vidre</dd>
+        </div>
+        <div class="contenidor">
+          <dt><span class="mostra tapa-marro" aria-hidden="true"></span>Marró</dt>
+          <dd>Matèria orgànica</dd>
+        </div>
+        <div class="contenidor">
+          <dt><span class="mostra tapa-gris" aria-hidden="true"></span>Gris</dt>
+          <dd>Resta</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Columna dreta -->
+    <section class="targeta" aria-labelledby="titol-formulari">
+      <h2 id="titol-formulari">Crea el teu compte</h2>
+      <p class="nota">Tots els camps són obligatoris.</p>
+
+      <!-- validació  -->
+      <form id="formulari" novalidate>
+
+        <div class="camp">
+          <label for="nom">Nom i cognoms</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="error-nom">
+          <p class="error" id="error-nom" role="alert"></p>
+        </div>
+
+        <div class="camp">
+          <label for="edat">Rang d’edat</label>
+          <select id="edat" name="edat" aria-describedby="error-edat">
+            <option value="">Selecciona una opció</option>
+            <option value="0-17">0–17</option>
+            <option value="18-25">18–25</option>
+            <option value="26-40">26–40</option>
+            <option value="41-55">41–55</option>
+            <option value="56-65">56–65</option>
+            <option value="65+">Més de 65</option>
+          </select>
+          <p class="error" id="error-edat" role="alert"></p>
+        </div>
+
+        <div class="camp">
+          <label for="codiPostal">Codi postal</label>
+          <input type="text" id="codiPostal" name="codiPostal" inputmode="numeric"
+                 autocomplete="postal-code" maxlength="10" aria-describedby="error-codiPostal">
+          <p class="error" id="error-codiPostal" role="alert"></p>
+        </div>
+
+        <div class="camp">
+          <label for="correu">Correu electrònic</label>
+          <input type="email" id="correu" name="correu" autocomplete="email" aria-describedby="error-correu">
+          <p class="error" id="error-correu" role="alert"></p>
+        </div>
+
+        <div class="camp">
+          <label for="contrasenya">Contrasenya</label>
+          <div class="amb-boto">
+            <input type="password" id="contrasenya" name="contrasenya" autocomplete="new-password"
+                   aria-describedby="requisits error-contrasenya">
+            <button type="button" class="mostra-text" data-objectiu="contrasenya"
+                    aria-label="Mostra la contrasenya">Mostra</button>
+          </div>
+          <ul class="requisits" id="requisits">
+            <li data-requisit="llargada">Mínim 8 caràcters<span class="nomes-lector"></span></li>
+            <li data-requisit="majuscula">Una majúscula<span class="nomes-lector"></span></li>
+            <li data-requisit="minuscula">Una minúscula<span class="nomes-lector"></span></li>
+            <li data-requisit="digits">Dos dígits<span class="nomes-lector"></span></li>
+            <li data-requisit="especial">Un signe especial: ! @ # $ % &amp; ?<span class="nomes-lector"></span></li>
+          </ul>
+          <p class="error" id="error-contrasenya" role="alert"></p>
+        </div>
+
+        <div class="camp">
+          <label for="confirmacio">Confirma la contrasenya</label>
+          <div class="amb-boto">
+            <input type="password" id="confirmacio" name="confirmacio" autocomplete="new-password"
+                   aria-describedby="error-confirmacio">
+            <button type="button" class="mostra-text" data-objectiu="confirmacio"
+                    aria-label="Mostra la confirmació de la contrasenya">Mostra</button>
+          </div>
+          <p class="error" id="error-confirmacio" role="alert"></p>
+        </div>
+
+        <div class="camp camp-check">
+          <div class="fila-check">
+            <input type="checkbox" id="privacitat" name="privacitat" aria-describedby="error-privacitat">
+            <label for="privacitat">He llegit i accepto la política de privacitat.</label>
+          </div>
+          <p class="error" id="error-privacitat" role="alert"></p>
+        </div>
+
+        <div class="botons">
+          <button type="reset" class="boto boto-secundari">Esborra</button>
+          <button type="submit" class="boto boto-principal">Crea el compte</button>
+        </div>
+      </form>
+
+      <!-- Confirmació -->
+      <div id="panell-confirmacio" class="confirmacio" hidden>
+        <h2 id="titol-confirmacio" tabindex="-1">Compte creat</h2>
+        <p id="missatge-confirmacio"></p>
+        <dl id="resum" class="resum"></dl>
+        <p class="nota">La contrasenya no es mostra ni es desa.</p>
+        <button type="button" id="nou-registre" class="boto boto-secundari">Fes un altre registre</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/formulari.js"></script>
+</body>
+</html>

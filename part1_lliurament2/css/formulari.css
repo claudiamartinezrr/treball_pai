@@ -1,0 +1,302 @@
+/* titols */
+
+:root {
+  --blau: #2b6cb0;
+  --groc: #f2c230;
+  --verd: #3e9b5a;
+  --marro: #7b4a2d;
+  --gris: #7a7f85;
+
+  --fons: #edf2ee;
+  --tinta: #17261e;
+  --tinta-suau: #44544b;
+  --paper: #ffffff;
+  --vora: #b9c6bd;
+
+  --accio: #256b43;       
+  --accio-fosc: #1b5334;
+  --error: #a3261b;
+  --correcte: #256b43;
+  --focus: #2b6cb0;
+
+  --font-titols: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-text: "Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif;
+}
+/*colors amb l'ajuda de IA*/
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fons);
+  color: var(--tinta);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/*  tapes de contenidor  */
+.tapes {
+  display: flex;
+  height: 14px;
+}
+.tapa { flex: 1; }
+.tapa-blau  { background: var(--blau); }
+.tapa-groc  { background: var(--groc); }
+.tapa-verd  { background: var(--verd); }
+.tapa-marro { background: var(--marro); }
+.tapa-gris  { background: var(--gris); }
+
+/* distribució de la pàgina */
+.pagina {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* presentació */
+.presentacio h1 {
+  font-family: var(--font-titols);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+.intro {
+  max-width: 34rem;
+  color: var(--tinta-suau);
+  margin: 0 0 2rem;
+}
+.subtitol {
+  font-family: var(--font-titols);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+}
+.contenidors {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.contenidor {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--vora);
+}
+.contenidor dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+.contenidor dd { margin: 0; }
+/* Petita tapa de contenidor */
+.mostra {
+  display: inline-block;
+  width: 1.9rem;
+  height: 0.85rem;
+  border-radius: 6px 6px 2px 2px;
+}
+
+/* targeta del formulari */
+.targeta {
+  background: var(--paper);
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  padding: 1.75rem 1.75rem 2rem;
+}
+.targeta h2 {
+  font-family: var(--font-titols);
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin: 0 0 0.25rem;
+}
+.nota {
+  margin: 0 0 1.25rem;
+  color: var(--tinta-suau);
+  font-size: 0.95rem;
+}
+
+/* camps  */
+.camp { margin-bottom: 1.15rem; }
+.camp label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 2px solid var(--tinta-suau);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  min-height: 2.9rem;
+  transition: border-color 0.15s;
+}
+
+/* on ets quan et mous per la pàgina amb el teclat. */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* validació */
+.camp.te-error input,
+.camp.te-error select {
+  border-color: var(--error);
+  background: #fdf3f2;
+}
+.camp.es-valid input,
+.camp.es-valid select {
+  border-color: var(--correcte);
+}
+
+/* missatge d'error*/
+.error {
+  margin: 0.35rem 0 0;
+  color: var(--error);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.error:empty { display: none; }
+.error::before {
+  content: "Error: ";
+}
+
+/* boto contrasenya */
+.amb-boto {
+  display: flex;
+  gap: 0.5rem;
+}
+.mostra-text {
+  flex: none;
+  min-width: 5.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--fons);
+  border: 2px solid var(--tinta-suau);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.mostra-text:hover { background: #dfe8e2; }
+
+/* requisits de la contrasenya */
+.requisits {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.92rem;
+  color: var(--tinta-suau);
+}
+.requisits li::before {
+  content: "○";
+  display: inline-block;
+  width: 1.4rem;
+}
+.requisits li.complert {
+  color: var(--correcte);
+  font-weight: 700;
+}
+.requisits li.complert::before { content: "✓"; }
+
+/* text per a lectors de pantalla */
+.nomes-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Casella de privacitat */
+.fila-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.fila-check input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.15rem;
+  accent-color: var(--accio);
+}
+.fila-check label { margin: 0; font-weight: 400; }
+
+/*Botons */
+.botons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.boto {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  min-height: 2.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid var(--accio);
+}
+.boto-principal {
+  background: var(--accio);
+  color: #fff;
+}
+.boto-principal:hover { background: var(--accio-fosc); }
+.boto-secundari {
+  background: var(--paper);
+  color: var(--accio);
+}
+.boto-secundari:hover { background: var(--fons); }
+
+/* confirmació i resum  */
+.confirmacio h2:focus { outline: none; }
+.resum {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  background: var(--fons);
+  border-left: 8px solid var(--verd);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+}
+.resum dt { font-weight: 700; }
+.resum dd { margin: 0; overflow-wrap: anywhere; }
+
+/*pantalles petites*/
+@media (max-width: 860px) {
+  .pagina {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .targeta { padding: 1.25rem 1rem 1.5rem; }
+  .botons { flex-direction: column-reverse; }
+  .boto { width: 100%; }
+  .contenidor { grid-template-columns: 6rem 1fr; }
+}
+
+/* menys moviment  */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
