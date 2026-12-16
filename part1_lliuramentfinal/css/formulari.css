@@ -1,4 +1,7 @@
-/* titols */
+/* =========================================================
+   Recicla bé, Barcelona · Part 1 · Formulari
+   Els colors vénen dels contenidors de Barcelona.
+   ========================================================= */
 
 :root {
   --blau: #2b6cb0;
@@ -13,7 +16,7 @@
   --paper: #ffffff;
   --vora: #b9c6bd;
 
-  --accio: #256b43;       
+  --accio: #256b43;       /* verd fosc: contrast suficient amb text blanc */
   --accio-fosc: #1b5334;
   --error: #a3261b;
   --correcte: #256b43;
@@ -22,7 +25,7 @@
   --font-titols: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
   --font-text: "Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif;
 }
-/*colors amb l'ajuda de IA*/
+
 * { box-sizing: border-box; }
 
 body {
@@ -34,7 +37,7 @@ body {
   line-height: 1.5;
 }
 
-/*  tapes de contenidor  */
+/* ---------- Franja de tapes de contenidor ---------- */
 .tapes {
   display: flex;
   height: 14px;
@@ -46,7 +49,7 @@ body {
 .tapa-marro { background: var(--marro); }
 .tapa-gris  { background: var(--gris); }
 
-/* distribució de la pàgina */
+/* ---------- Distribució de la pàgina ---------- */
 .pagina {
   max-width: 1080px;
   margin: 0 auto;
@@ -57,7 +60,7 @@ body {
   align-items: start;
 }
 
-/* presentació */
+/* ---------- Presentació ---------- */
 .presentacio h1 {
   font-family: var(--font-titols);
   font-weight: 800;
@@ -105,7 +108,7 @@ body {
   border-radius: 6px 6px 2px 2px;
 }
 
-/* targeta del formulari */
+/* ---------- Targeta del formulari ---------- */
 .targeta {
   background: var(--paper);
   border: 2px solid var(--tinta);
@@ -124,7 +127,7 @@ body {
   font-size: 0.95rem;
 }
 
-/* camps  */
+/* ---------- Camps ---------- */
 .camp { margin-bottom: 1.15rem; }
 .camp label {
   display: block;
@@ -147,7 +150,7 @@ select {
   transition: border-color 0.15s;
 }
 
-/* on ets quan et mous per la pàgina amb el teclat. */
+/* Focus visible per a l'ús amb teclat */
 input:focus-visible,
 select:focus-visible,
 button:focus-visible {
@@ -155,7 +158,7 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* validació */
+/* Estats de validació */
 .camp.te-error input,
 .camp.te-error select {
   border-color: var(--error);
@@ -166,19 +169,28 @@ button:focus-visible {
   border-color: var(--correcte);
 }
 
-/* missatge d'error*/
+/* Missatge d'error: no s'ocupa espai si està buit */
 .error {
   margin: 0.35rem 0 0;
+  padding: 0.4rem 0.65rem;
   color: var(--error);
+  background: #fdecea;
+  border-left: 4px solid var(--error);
+  border-radius: 6px;
   font-size: 0.95rem;
   font-weight: 700;
+}
+
+/* El missatge general queda a sobre dels botons */
+.error-general {
+  margin-top: 1.25rem;
 }
 .error:empty { display: none; }
 .error::before {
   content: "Error: ";
 }
 
-/* boto contrasenya */
+/* Contrasenya amb botó de mostrar/amagar */
 .amb-boto {
   display: flex;
   gap: 0.5rem;
@@ -196,7 +208,7 @@ button:focus-visible {
 }
 .mostra-text:hover { background: #dfe8e2; }
 
-/* requisits de la contrasenya */
+/* Llista de requisits de la contrasenya */
 .requisits {
   list-style: none;
   margin: 0.5rem 0 0;
@@ -215,7 +227,7 @@ button:focus-visible {
 }
 .requisits li.complert::before { content: "✓"; }
 
-/* text per a lectors de pantalla */
+/* Text només per a lectors de pantalla */
 .nomes-lector {
   position: absolute;
   width: 1px;
@@ -239,7 +251,7 @@ button:focus-visible {
 }
 .fila-check label { margin: 0; font-weight: 400; }
 
-/*Botons */
+/* ---------- Botons ---------- */
 .botons {
   display: flex;
   justify-content: flex-end;
@@ -266,7 +278,7 @@ button:focus-visible {
 }
 .boto-secundari:hover { background: var(--fons); }
 
-/* confirmació i resum  */
+/* ---------- Confirmació i resum ---------- */
 .confirmacio h2:focus { outline: none; }
 .resum {
   margin: 1rem 0;
@@ -281,7 +293,7 @@ button:focus-visible {
 .resum dt { font-weight: 700; }
 .resum dd { margin: 0; overflow-wrap: anywhere; }
 
-/*pantalles petites*/
+/* ---------- Pantalles petites ---------- */
 @media (max-width: 860px) {
   .pagina {
     grid-template-columns: 1fr;
@@ -296,7 +308,7 @@ button:focus-visible {
   .contenidor { grid-template-columns: 6rem 1fr; }
 }
 
-/* menys moviment  */
+/* Respecta qui prefereix menys moviment */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }

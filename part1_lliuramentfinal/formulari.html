@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crea el teu compte · Recicla bé, Barcelona</title>
 
-  <!-- **Carrega les fonts del disseny i, si no estan disponibles o no hi ha internet, fa servir les fonts alternatives del CSS.**) -->
+  <!-- Tipografies (si no hi ha connexió, el navegador farà servir les alternatives del CSS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!--Franja amb els colors dels contenidors de Barcelona -->
+  <!-- Franja amb els colors dels contenidors de Barcelona -->
   <div class="tapes" aria-hidden="true">
     <span class="tapa tapa-blau"></span>
     <span class="tapa tapa-groc"></span>
@@ -25,7 +25,7 @@
 
   <main class="pagina">
 
-    <!-- Columna esquerra -->
+    <!-- Columna esquerra: presentació del projecte -->
     <section class="presentacio" aria-labelledby="titol-web">
       <h1 id="titol-web">Recicla bé, Barcelona</h1>
       <p class="intro">
@@ -58,12 +58,12 @@
       </dl>
     </section>
 
-    <!-- Columna dreta -->
+    <!-- Columna dreta: formulari -->
     <section class="targeta" aria-labelledby="titol-formulari">
       <h2 id="titol-formulari">Crea el teu compte</h2>
       <p class="nota">Tots els camps són obligatoris.</p>
 
-      <!-- validació  -->
+      <!-- novalidate: la validació la fem nosaltres amb JavaScript -->
       <form id="formulari" novalidate>
 
         <div class="camp">
@@ -136,13 +136,16 @@
           <p class="error" id="error-privacitat" role="alert"></p>
         </div>
 
+        <!-- Missatge vermell general: el JavaScript hi escriu quan l'enviament falla -->
+        <p class="error error-general" id="error-general" role="alert"></p>
+
         <div class="botons">
           <button type="reset" class="boto boto-secundari">Esborra</button>
           <button type="submit" class="boto boto-principal">Crea el compte</button>
         </div>
       </form>
 
-      <!-- Confirmació -->
+      <!-- Confirmació i resum (amagat fins que l'enviament sigui correcte) -->
       <div id="panell-confirmacio" class="confirmacio" hidden>
         <h2 id="titol-confirmacio" tabindex="-1">Compte creat</h2>
         <p id="missatge-confirmacio"></p>

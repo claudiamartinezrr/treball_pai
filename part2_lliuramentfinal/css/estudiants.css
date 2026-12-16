@@ -1,0 +1,5 @@
+#resultats h3 { margin: 0 0 .65rem; color: #174b3a; }
+#resultats h3 + p { padding: .8rem 1rem; border-inline-start: 4px solid #498357; background: #eaf5ee; border-radius: .4rem; }
+#resultats form { display: grid; gap: .6rem; }
+#resultats select { max-width: 100%; padding: .5rem; border: 1px solid #637974; border-radius: .35rem; }
+#resultats select:focus-visible { outline: 2px solid #174b3a; outline-offset: 3px; }
