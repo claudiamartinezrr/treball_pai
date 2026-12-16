@@ -8,25 +8,59 @@
 </head>
 <body>
   <header>
-    <strong>Separa bé BCN</strong>
+    <a class="logo" href="../index.html">♻️ Separa bé BCN</a>
     <nav>
       <a href="../index.html">Inici</a>
-      <a href="contenidors.html">Contenidors</a>
+      <a href="contenidors.html" class="actiu">Contenidors</a>
       <a href="contacte.html">Contacte</a>
     </nav>
   </header>
 
   <main>
     <h1>Contenidors</h1>
-    <ul>
-      <li>Groc: envasos</li>
-      <li>Blau: paper i cartró</li>
-      <li>Verd: vidre</li>
-      <li>Marró: orgànica</li>
-      <li>Gris: rebuig</li>
-    </ul>
+    <p>A Barcelona hi ha cinc contenidors de recollida selectiva al carrer i una xarxa de punts verds.</p>
+
+    <section class="cercador">
+      <h2>On va cada objecte?</h2>
+      <form id="form-cercador">
+        <label for="objecte">Escriu un objecte (per exemple: pila, bric, diari)</label>
+        <input type="text" id="objecte" list="llista-objectes">
+        <datalist id="llista-objectes"></datalist>
+        <button type="submit" class="boto">Cerca</button>
+      </form>
+      <p id="resultat" class="resultat"></p>
+    </section>
+
+    <h2>Què va a cada contenidor</h2>
+    <section class="graella">
+      <article class="contenidor groc">
+        <h3>🟡 Groc · Envasos</h3>
+        <p>Ampolles i bosses de plàstic, llaunes, brics i paper d'alumini.</p>
+      </article>
+      <article class="contenidor blau">
+        <h3>🔵 Blau · Paper i cartró</h3>
+        <p>Caixes de cartró, diaris, revistes i sobres.</p>
+      </article>
+      <article class="contenidor verd">
+        <h3>🟢 Verd · Vidre</h3>
+        <p>Ampolles i pots de vidre, sense taps.</p>
+      </article>
+      <article class="contenidor marro">
+        <h3>🟤 Marró · Orgànica</h3>
+        <p>Restes de menjar, closques d'ou, marro del cafè i tovallons bruts.</p>
+      </article>
+      <article class="contenidor gris">
+        <h3>⚪ Gris · Rebuig</h3>
+        <p>Burilles, compreses, bolquers i restes d'escombrar.</p>
+      </article>
+      <article class="contenidor puntverd">
+        <h3>♻️ Punt verd</h3>
+        <p>Piles, bombetes, olis, pintures i roba.</p>
+      </article>
+    </section>
   </main>
 
-  <footer>Separa bé BCN · Projecte acadèmic PAI (UAB) · No és un web oficial</footer>
+  <footer>Separa bé BCN · Projecte acadèmic PAI (UAB) · No és un web oficial · Font: Ajuntament de Barcelona</footer>
+  <script src="../js/script.js"></script>
 </body>
 </html>

@@ -8,20 +8,35 @@
 </head>
 <body>
   <header>
-    <strong>Separa bé BCN</strong>
+    <a class="logo" href="../index.html">♻️ Separa bé BCN</a>
     <nav>
       <a href="../index.html">Inici</a>
       <a href="contenidors.html">Contenidors</a>
-      <a href="contacte.html">Contacte</a>
+      <a href="contacte.html" class="actiu">Contacte</a>
     </nav>
   </header>
 
   <main>
     <h1>Contacte</h1>
-    <p>Som estudiants del Grau de Gestió de Ciutats Intel·ligents i Sostenibles de la UAB.</p>
-    <p>Correu: contacte@example.com (adreça fictícia)</p>
+    <p>Som estudiants del Grau de Gestió de Ciutats Intel·ligents i Sostenibles de la UAB. Si tens algun dubte o suggeriment, escriu-nos.</p>
+
+    <form id="form-contacte" class="formulari">
+      <label for="nom">Nom</label>
+      <input type="text" id="nom">
+
+      <label for="correu">Correu electrònic</label>
+      <input type="text" id="correu">
+
+      <label for="missatge">Missatge</label>
+      <textarea id="missatge" rows="4"></textarea>
+
+      <p id="error" class="error"></p>
+      <button type="submit" class="boto">Envia</button>
+      <p id="confirmacio" class="confirmacio"></p>
+    </form>
   </main>
 
-  <footer>Separa bé BCN · Projecte acadèmic PAI (UAB) · No és un web oficial</footer>
+  <footer>Separa bé BCN · Projecte acadèmic PAI (UAB) · No és un web oficial · Font: Ajuntament de Barcelona</footer>
+  <script src="../js/script.js"></script>
 </body>
 </html>

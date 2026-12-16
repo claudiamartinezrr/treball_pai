@@ -1,6 +1,48 @@
-body { margin: 0; font-family: Arial, sans-serif; color: #12372a; }
-header { background: #1b5e3f; color: #fff; padding: 1rem; }
-nav a { color: #fff; margin-right: 1rem; }
-header strong { display: block; margin-bottom: .5rem; font-size: 1.3rem; }
-main { max-width: 700px; margin: 0 auto; padding: 1rem; min-height: 60vh; }
-footer { background: #e8f3ec; text-align: center; padding: 1rem; font-size: .9rem; }
+/* Separa bé BCN · Part 4 · estils propis (paleta taronja) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #431407; line-height: 1.6; }
+h1, h2, h3 { color: #7c2d12; }
+a { color: #c2410c; }
+
+/* Capçalera i menú */
+header { background: #c2410c; padding: 0 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.logo { color: #fff; font-weight: bold; font-size: 1.3rem; text-decoration: none; padding: 1rem 0; }
+nav a { color: #fff; text-decoration: none; padding: 1.1rem .9rem; display: inline-block; font-weight: bold; }
+nav a:hover, nav a.actiu { background: #431407; }
+
+main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+footer { background: #431407; color: #ffedd5; text-align: center; padding: 1.2rem; margin-top: 2rem; font-size: .9rem; }
+
+/* Portada i targetes */
+.portada { text-align: center; background: #fff7ed; border-radius: 12px; padding: 2rem 1rem; }
+.boto { display: inline-block; background: #c2410c; color: #fff; border: 0; border-radius: 8px; padding: .7rem 1.3rem; font-size: 1rem; font-weight: bold; text-decoration: none; cursor: pointer; }
+.boto:hover { background: #431407; }
+.targetes, .graella { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.targetes article { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 1rem; }
+
+/* Cercador */
+.cercador { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 1.2rem; margin: 1.5rem 0; }
+label { display: block; font-weight: bold; margin: .8rem 0 .3rem; }
+input, textarea { width: 100%; padding: .6rem; border: 2px solid #fed7aa; border-radius: 6px; font-size: 1rem; margin-bottom: .6rem; }
+.resultat { font-size: 1.2rem; font-weight: bold; }
+
+/* Contenidors amb color */
+.contenidor { background: #fff7ed; border-top: 10px solid; border-radius: 8px; padding: 0 1rem 1rem; }
+.groc { border-color: #EAB308; }
+.blau { border-color: #2563EB; }
+.verd { border-color: #16A34A; }
+.marro { border-color: #92400E; }
+.gris { border-color: #6B7280; }
+.puntverd { border-color: #0D9488; }
+
+/* Formulari */
+.formulari { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 1.2rem; }
+.error { color: #b91c1c; font-weight: bold; }
+.confirmacio { color: #15803d; font-weight: bold; }
+
+/* Disseny responsive: pantalles petites */
+@media (max-width: 700px) {
+  header { flex-direction: column; align-items: flex-start; padding: 0 1rem; }
+  nav a { padding: .6rem .6rem; }
+  .targetes, .graella { grid-template-columns: 1fr; }
+}
