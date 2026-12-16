@@ -36,17 +36,61 @@ function exercici02() {
   mostraResultat('Dia amb més registres', `${dies.join(', ')} · ${maxim.toLocaleString('ca-ES')} registres${dies.length > 1 ? ' per dia (empat)' : ''}.`);
 }
 
+// Agrupem pel codi perquè el recompte no depengui del text del nom.
+function comptaPerDistricte() {
+  const districtes = new Map();
+  for (const { nDist, districte } of obj) {
+    if (!districtes.has(nDist)) {
+      const nom = nDist === -1
+        ? 'Districte desconegut (−1)'
+        : districte || `Districte ${nDist}`;
+      districtes.set(nDist, { nom, total: 0 });
+    }
+    districtes.get(nDist).total++;
+  }
+  return [...districtes.entries()].sort(([primer], [segon]) => primer - segon);
+}
+
 function exercici03() {
-  mostraResultat('Accidents per districte', 'Pendent per al lliurament final.');
+  const titol = 'Accidents per districte';
+  if (obj.length === 0) {
+    mostraResultat(titol, 'Carrega primer el CSV de 2025.');
+    return;
+  }
+
+  mostraResultat(titol, `Total del CSV: ${obj.length.toLocaleString('ca-ES')} registres.`);
+  const llista = document.createElement('ul');
+  llista.className = 'llista-districtes';
+
+  for (const [, { nom, total }] of comptaPerDistricte()) {
+    const element = document.createElement('li');
+    const recompte = document.createElement('strong');
+    recompte.textContent = total.toLocaleString('ca-ES');
+    element.append(nom, recompte);
+    llista.append(element);
+  }
+  zonaResultats.append(llista);
 }
 
 function exercici04() {
   creaFormulari();
-  if (obj.length) {
-    const avís = document.createElement('p');
-    avís.textContent = 'El recompte del districte seleccionat queda pendent per al lliurament final.';
-    zonaResultats.append(avís);
+  const selector = document.getElementById('districtes');
+  if (!selector) return;
+
+  const districtes = comptaPerDistricte();
+  const resultat = document.createElement('p');
+  resultat.className = 'total-districte';
+  zonaResultats.append(resultat);
+
+  // El selector del professor i el recompte ordenen les opcions pel mateix codi.
+  function mostraDistricteSeleccionat() {
+    const [, { nom, total }] = districtes[selector.selectedIndex];
+    const unitat = total === 1 ? 'registre' : 'registres';
+    resultat.textContent = `${nom} · ${total.toLocaleString('ca-ES')} ${unitat}.`;
   }
+
+  selector.addEventListener('change', mostraDistricteSeleccionat);
+  mostraDistricteSeleccionat();
 }
 
 document.getElementById('exer01').addEventListener('click', exercici01);
