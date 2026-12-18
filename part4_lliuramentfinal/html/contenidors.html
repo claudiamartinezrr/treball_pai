@@ -2,65 +2,79 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exemples dels residus que van a cada contenidor i al punt verd.">
   <title>Contenidors | Separa bé BCN</title>
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="logo" href="../index.html">♻️ Separa bé BCN</a>
-    <nav>
-      <a href="../index.html">Inici</a>
-      <a href="contenidors.html" class="actiu">Contenidors</a>
-      <a href="contacte.html">Contacte</a>
-    </nav>
+  <a class="skip" href="#contingut">Vés al contingut</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="logo" href="../index.html"><span class="logo-mark" aria-hidden="true">♻</span> Separa bé BCN</a>
+      <nav class="navigation" aria-label="Navegació principal">
+        <a href="../index.html">Inici</a>
+        <a href="../html/contenidors.html" aria-current="page">Contenidors</a>
+        <a href="../html/mites.html">Mites i veritats</a>
+        <a href="../html/articles.html">Articles</a>
+        <a href="../html/contacte.html">Contacte</a>
+      </nav>
+    </div>
   </header>
-
-  <main>
-    <h1>Contenidors</h1>
-    <p>A Barcelona hi ha cinc contenidors de recollida selectiva al carrer i una xarxa de punts verds.</p>
-
-    <section class="cercador">
-      <h2>On va cada objecte?</h2>
-      <form id="form-cercador">
-        <label for="objecte">Escriu un objecte (per exemple: pila, bric, diari)</label>
-        <input type="text" id="objecte" list="llista-objectes">
-        <datalist id="llista-objectes"></datalist>
-        <button type="submit" class="boto">Cerca</button>
-      </form>
-      <p id="resultat" class="resultat"></p>
-    </section>
-
-    <h2>Què va a cada contenidor</h2>
-    <section class="graella">
-      <article class="contenidor groc">
-        <h3>🟡 Groc · Envasos</h3>
-        <p>Ampolles i bosses de plàstic, llaunes, brics i paper d'alumini.</p>
+  <main id="contingut">
+    <div class="page-intro shell">
+      <h1>Contenidors</h1>
+      <p>Consulta els cinc contenidors de carrer i els residus que pots portar al punt verd.</p>
+    </div>
+    <div class="shell content-grid">
+      <article id="blau" class="fraction fraction--blau">
+        <p class="fraction-color">Blau</p>
+        <h2>Paper i cartró</h2>
+        <p>Diaris, revistes, sobres i caixes de cartró.</p>
+        <p class="tip">Plega les caixes per ocupar menys espai.</p>
       </article>
-      <article class="contenidor blau">
-        <h3>🔵 Blau · Paper i cartró</h3>
-        <p>Caixes de cartró, diaris, revistes i sobres.</p>
+      <article id="groc" class="fraction fraction--groc">
+        <p class="fraction-color">Groc</p>
+        <h2>Envasos</h2>
+        <p>Ampolles i bosses de plàstic, llaunes i brics.</p>
+        <p class="tip">Buida els envasos abans de dipositar-los.</p>
       </article>
-      <article class="contenidor verd">
-        <h3>🟢 Verd · Vidre</h3>
-        <p>Ampolles i pots de vidre, sense taps.</p>
+      <article id="verd" class="fraction fraction--verd">
+        <p class="fraction-color">Verd</p>
+        <h2>Envasos de vidre</h2>
+        <p>Ampolles i pots de vidre.</p>
+        <p class="tip">Treu els taps i separa’ls segons el material.</p>
       </article>
-      <article class="contenidor marro">
-        <h3>🟤 Marró · Orgànica</h3>
-        <p>Restes de menjar, closques d'ou, marro del cafè i tovallons bruts.</p>
+      <article id="marro" class="fraction fraction--marro">
+        <p class="fraction-color">Marró</p>
+        <h2>Orgànica</h2>
+        <p>Restes de menjar, closques d’ou i marro del cafè.</p>
+        <p class="tip">Separa les restes de menjar dels seus envasos.</p>
       </article>
-      <article class="contenidor gris">
-        <h3>⚪ Gris · Rebuig</h3>
-        <p>Burilles, compreses, bolquers i restes d'escombrar.</p>
+      <article id="gris" class="fraction fraction--gris">
+        <p class="fraction-color">Gris</p>
+        <h2>Resta</h2>
+        <p>Bolquers, compreses i restes d’escombrar.</p>
+        <p class="tip">Reserva aquesta fracció per als residus que no es recullen separadament.</p>
       </article>
-      <article class="contenidor puntverd">
-        <h3>♻️ Punt verd</h3>
-        <p>Piles, bombetes, olis, pintures i roba.</p>
+      <article id="punt-verd" class="fraction fraction--punt">
+        <p class="fraction-color">Recollida específica</p>
+        <h2>Punt verd</h2>
+        <p>Piles, bombetes i restes de pintura són exemples de residus que requereixen una recollida específica.</p>
+        <a class="underlink" href="punt-verd.html">Què és un punt verd? <span aria-hidden="true">↗</span></a>
       </article>
-    </section>
+    </div>
+    <p class="shell source">Font dels exemples: <a href="https://ajuntament.barcelona.cat/neteja-i-residus/sites/default/files/Guia-Reciclatge.pdf">Guia de reciclatge de l’Ajuntament de Barcelona</a>.</p>
   </main>
-
-  <footer>Separa bé BCN · Projecte acadèmic PAI (UAB) · No és un web oficial · Font: Ajuntament de Barcelona</footer>
-  <script src="../js/script.js"></script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Separa bé BCN</strong><br>Projecte acadèmic de PAI · UAB</p>
+      <div>
+        <a href="https://ajuntament.barcelona.cat/neteja-i-residus/ca">Neteja i Residus de Barcelona</a>
+        <a href="https://ecobcn0.wordpress.com/">Versió WordPress</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

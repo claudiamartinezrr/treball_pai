@@ -2,44 +2,85 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guia per separar i reduir els residus a Barcelona.">
   <title>Inici | Separa bé BCN</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="logo" href="index.html">♻️ Separa bé BCN</a>
-    <nav>
-      <a href="index.html" class="actiu">Inici</a>
-      <a href="html/contenidors.html">Contenidors</a>
-      <a href="html/contacte.html">Contacte</a>
-    </nav>
+  <a class="skip" href="#contingut">Vés al contingut</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">♻</span> Separa bé BCN</a>
+      <nav class="navigation" aria-label="Navegació principal">
+        <a href="index.html" aria-current="page">Inici</a>
+        <a href="html/contenidors.html">Contenidors</a>
+        <a href="html/mites.html">Mites i veritats</a>
+        <a href="html/articles.html">Articles</a>
+        <a href="html/contacte.html">Contacte</a>
+      </nav>
+    </div>
   </header>
+  <main id="contingut">
 
-  <main>
-    <section class="portada">
-      <img src="img/contenidors.svg" alt="Contenidors de reciclatge de colors" width="120">
-      <h1>Separar bé comença a casa</h1>
-      <p>Web informatiu per aprendre a separar correctament els residus a Barcelona i a generar-ne menys.</p>
-      <a class="boto" href="html/contenidors.html">Veure els contenidors</a>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Guia de residus de Barcelona</p>
+          <h1>Separar bé<br>comença a casa</h1>
+          <p class="hero-copy">Consulta què va a cada contenidor i descobreix maneres de generar menys residus.</p>
+          <a class="button button--primary" href="html/contenidors.html">Consulta els contenidors <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="bin-panel">
+          <h2>Els cinc contenidors</h2>
+          <div class="bin-row">
+        <a class="bin bin--blau" href="html/contenidors.html#blau">
+          <span class="bin-shape" aria-hidden="true"></span>
+          <span>Blau</span>
+        </a>
+        <a class="bin bin--groc" href="html/contenidors.html#groc">
+          <span class="bin-shape" aria-hidden="true"></span>
+          <span>Groc</span>
+        </a>
+        <a class="bin bin--verd" href="html/contenidors.html#verd">
+          <span class="bin-shape" aria-hidden="true"></span>
+          <span>Verd</span>
+        </a>
+        <a class="bin bin--marro" href="html/contenidors.html#marro">
+          <span class="bin-shape" aria-hidden="true"></span>
+          <span>Marró</span>
+        </a>
+        <a class="bin bin--gris" href="html/contenidors.html#gris">
+          <span class="bin-shape" aria-hidden="true"></span>
+          <span>Gris</span>
+        </a>
+          </div>
+          <a class="underlink" href="html/contenidors.html#punt-verd">Quan cal anar al punt verd? <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
-
-    <section class="targetes">
+    <section class="shell home-grid" aria-label="Altres seccions de la guia">
       <article>
-        <h2>Contenidors</h2>
-        <p>Què va a cada contenidor i què no hi has de posar mai.</p>
-      </article>
-      <article>
-        <h2>Cercador d'objectes</h2>
-        <p>Escriu un objecte i t'indiquem on s'ha de llençar.</p>
+        <h2>Mites i veritats</h2>
+        <p>Posa’t a prova amb tres preguntes sobre errors habituals quan separem els residus.</p>
+        <a class="underlink" href="html/mites.html">Comença el qüestionari <span aria-hidden="true">↗</span></a>
       </article>
       <article>
         <h2>Reduir residus</h2>
-        <p>Les quatre erres: reduir, reutilitzar, reciclar i reparar.</p>
+        <p>Troba idees per reutilitzar, reparar i evitar residus a casa.</p>
+        <a class="underlink" href="html/articles.html?categoria=reduccio">Llegeix els articles <span aria-hidden="true">↗</span></a>
       </article>
     </section>
   </main>
-
-  <footer>Separa bé BCN · Projecte acadèmic PAI (UAB) · No és un web oficial · Font: Ajuntament de Barcelona</footer>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Separa bé BCN</strong><br>Projecte acadèmic de PAI · UAB</p>
+      <div>
+        <a href="https://ajuntament.barcelona.cat/neteja-i-residus/ca">Neteja i Residus de Barcelona</a>
+        <a href="https://ecobcn0.wordpress.com/">Versió WordPress</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
