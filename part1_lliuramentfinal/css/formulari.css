@@ -1,10 +1,10 @@
-/* =========================================================
-   Recicla bé, Barcelona · Part 1 · Formulari
-   Els colors vénen dels contenidors de Barcelona.
-   ========================================================= */
 
+<<<<<<< Updated upstream
   /* Variables que agrupen els colors i les tipografies que es reutilitzen amb var(). */ 
 :root {
+=======
+ :root {   /*defineix els colors  */
+>>>>>>> Stashed changes
   --blau: #2b6cb0;
   --groc: #f2c230;
   --verd: #3e9b5a;
@@ -38,8 +38,7 @@ body {
   line-height: 1.5;
 }
 
-/* ---------- Franja de tapes de contenidor ---------- */
-.tapes {
+.tapes { /* franja*/
   display: flex;
   height: 14px;
 }
@@ -50,8 +49,7 @@ body {
 .tapa-marro { background: var(--marro); }
 .tapa-gris  { background: var(--gris); }
 
-/* ---------- Distribució de la pàgina ---------- */
-.pagina {
+.pagina { /*distribucio pagina*/
   max-width: 1080px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
@@ -61,7 +59,6 @@ body {
   align-items: start;
 }
 
-/* ---------- Presentació ---------- */
 .presentacio h1 {
   font-family: var(--font-titols);
   font-weight: 800;
@@ -101,7 +98,6 @@ body {
   font-weight: 700;
 }
 .contenidor dd { margin: 0; }
-/* Petita tapa de contenidor */
 .mostra {
   display: inline-block;
   width: 1.9rem;
@@ -109,8 +105,7 @@ body {
   border-radius: 6px 6px 2px 2px;
 }
 
-/* ---------- Targeta del formulari ---------- */
-.targeta {
+.targeta { /*targeta blanca del formulari*/
   background: var(--paper);
   border: 2px solid var(--tinta);
   border-radius: 14px;
@@ -151,7 +146,7 @@ select {
   transition: border-color 0.15s;
 }
 
-/* Focus visible per a l'ús amb teclat */
+/*contorn blau navegador */
 input:focus-visible,
 select:focus-visible,
 button:focus-visible {
@@ -159,7 +154,7 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Estats de validació */
+/* validacions */
 .camp.te-error input,
 .camp.te-error select {
   border-color: var(--error);
@@ -170,8 +165,7 @@ button:focus-visible {
   border-color: var(--correcte);
 }
 
-/* Missatge d'error: no s'ocupa espai si està buit */
-.error {
+.error { /* el missatge d'error quan no compleix*/
   margin: 0.35rem 0 0;
   padding: 0.4rem 0.65rem;
   color: var(--error);
@@ -182,7 +176,6 @@ button:focus-visible {
   font-weight: 700;
 }
 
-/* El missatge general queda a sobre dels botons */
 .error-general {
   margin-top: 1.25rem;
 }
@@ -191,8 +184,7 @@ button:focus-visible {
   content: "Error: ";
 }
 
-/* Contrasenya amb botó de mostrar/amagar */
-.amb-boto {
+.amb-boto { /* boto mostrar/amagar*/
   display: flex;
   gap: 0.5rem;
 }
@@ -209,8 +201,7 @@ button:focus-visible {
 }
 .mostra-text:hover { background: #dfe8e2; }
 
-/* Llista de requisits de la contrasenya */
-.requisits {
+.requisits { /*requisits contra*/
   list-style: none;
   margin: 0.5rem 0 0;
   padding: 0;
@@ -228,8 +219,7 @@ button:focus-visible {
 }
 .requisits li.complert::before { content: "✓"; }
 
-/* Text només per a lectors de pantalla */
-.nomes-lector {
+.nomes-lector { /*text ocult contrasenya */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -238,8 +228,7 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-/* Casella de privacitat */
-.fila-check {
+.fila-check { /* casilla de privacidad*/
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
@@ -252,7 +241,7 @@ button:focus-visible {
 }
 .fila-check label { margin: 0; font-weight: 400; }
 
-/* ---------- Botons ---------- */
+/* botons */
 .botons {
   display: flex;
   justify-content: flex-end;
@@ -279,7 +268,7 @@ button:focus-visible {
 }
 .boto-secundari:hover { background: var(--fons); }
 
-/* ---------- Confirmació i resum ---------- */
+/* confirmacio*/
 .confirmacio h2:focus { outline: none; }
 .resum {
   margin: 1rem 0;
@@ -292,24 +281,22 @@ button:focus-visible {
   gap: 0.4rem 1rem;
 }
 .resum dt { font-weight: 700; }
-.resum dd { margin: 0; overflow-wrap: anywhere; }
+.resum dd { margin: 0; overflow-wrap: anywhere; } /*overflow: evita q textos llargs trenquin diseny*/
 
-/* ---------- Pantalles petites ---------- */
-@media (max-width: 860px) {
+@media (max-width: 860px) { /*una sola columna*/
   .pagina {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding-top: 1.5rem;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 480px) { /* apila botons*/
   .targeta { padding: 1.25rem 1rem 1.5rem; }
   .botons { flex-direction: column-reverse; }
   .boto { width: 100%; }
   .contenidor { grid-template-columns: 6rem 1fr; }
 }
 
-/* Respecta qui prefereix menys moviment */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { /*elimina transicions per qui te activat preferencia*/
   * { transition: none !important; }
 }

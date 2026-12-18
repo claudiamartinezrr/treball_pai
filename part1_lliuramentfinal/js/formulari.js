@@ -1,14 +1,5 @@
 'use strict';
 
-/* =========================================================
-   Recicla bé, Barcelona · Part 1 · Validació del formulari
-   - Validació progressiva (en sortir de cada camp i mentre s'escriu).
-   - No es pot avançar al camp següent fins corregir l'anterior.
-   - Sense expressions regulars: tot es comprova caràcter a caràcter.
-   ========================================================= */
-
-/* ---------- Configuració ---------- */
-
 // Signes especials acceptats a la contrasenya
 const SIGNES_ESPECIALS = '!@#$%&?';
 
@@ -27,11 +18,8 @@ SEQUENCIA.forEach(function (id) {
 // Camps que l'usuari ja ha visitat (només ells mostren errors mentre s'escriu)
 const visitats = new Set();
 
-// Evita que el blur provocat per una redirecció de focus mostri errors falsos
+// // Si el codi canvia el focus sol, no validem el camp que el perd (evita errors que l'usuari no ha provocat)
 let redirigint = false;
-
-
-/* ---------- Funcions auxiliars de caràcters ---------- */
 
 // Retorna true si el caràcter és un dígit (0-9)
 function esDigit(caracter) {
@@ -54,9 +42,9 @@ function esMinuscula(caracter) {
 }
 
 
-/* ---------- Nom i cognoms ---------- */
+/*  Nom i cognoms */
 
-// Treu espais repetits: "  maria   ruiz " -> "maria ruiz"
+// Treu espais repetits
 function netejaEspais(text) {
   return text.split(' ').filter(function (paraula) {
     return paraula !== '';
@@ -90,7 +78,7 @@ function validaNom() {
 }
 
 
-/* ---------- Rang d'edat ---------- */
+/*  Rang d'edat */
 
 function validaEdat() {
   if (camps.edat.value === '') {
@@ -100,7 +88,7 @@ function validaEdat() {
 }
 
 
-/* ---------- Codi postal ---------- */
+/* Codi postal*/
 
 function validaCodiPostal() {
   const text = camps.codiPostal.value.trim();
@@ -119,8 +107,7 @@ function validaCodiPostal() {
   return '';
 }
 
-
-/* ---------- Correu electrònic ---------- */
+/*   Correu electrònic */
 
 function validaCorreu() {
   const text = camps.correu.value.trim();
@@ -149,7 +136,7 @@ function validaCorreu() {
 }
 
 
-/* ---------- Contrasenya ---------- */
+/*  Contrasenya*/
 
 // Compta quantes majúscules, minúscules, dígits i signes especials hi ha
 function analitzaContrasenya(text) {
@@ -168,8 +155,7 @@ function analitzaContrasenya(text) {
   return resultat;
 }
 
-// Marca a la llista quins requisits de la contrasenya ja es compleixen
-// i retorna un objecte amb l'estat de cadascun
+// Marca a la llista quins requisits de la contrasenya ja es compleixen i retorna un objecte amb l'estat de cadascun
 function actualitzaRequisits() {
   const a = analitzaContrasenya(camps.contrasenya.value);
   const estat = {
@@ -205,7 +191,7 @@ function validaContrasenya() {
 }
 
 
-/* ---------- Confirmació de la contrasenya ---------- */
+/*  Confirmació de la contrasenya  */
 
 function validaConfirmacio() {
   if (camps.confirmacio.value === '') {
@@ -216,9 +202,7 @@ function validaConfirmacio() {
   }
   return '';
 }
-
-
-/* ---------- Privacitat ---------- */
+/*Privacitat */
 
 function validaPrivacitat() {
   if (!camps.privacitat.checked) {
@@ -227,8 +211,7 @@ function validaPrivacitat() {
   return '';
 }
 
-
-/* ---------- Validació genèrica i missatges ---------- */
+/* Validació genèrica i missatges */
 
 const validadors = {
   nom: validaNom,
@@ -282,13 +265,13 @@ function netejaCamp(id) {
 }
 
 
-/* ---------- Esdeveniments dels camps ---------- */
+/* Esdeveniments dels camps  */
 
 SEQUENCIA.forEach(function (id) {
   const camp = camps[id];
 
   // En sortir del camp: es dona per visitat i es valida
-  camp.addEventListener('blur', function () {
+  camp.addEventListener('blur', function () { //blur: quan surt del camp el marca com visitat i el valida 
     if (redirigint) {
       return;
     }
@@ -317,8 +300,7 @@ SEQUENCIA.forEach(function (id) {
   camp.addEventListener('change', alCanviar);
 });
 
-// Bloqueig d'avançar: en entrar en un camp, tots els anteriors han de ser vàlids.
-// Si no, el focus torna al primer camp incorrecte.
+// Bloqueig d'avançar: en entrar en un camp, tots els anteriors han de ser vàlids. Si no, el focus torna al primer camp incorrecte.
 formulari.addEventListener('focusin', function (esdeveniment) {
   const posicio = SEQUENCIA.indexOf(esdeveniment.target.id);
   if (posicio <= 0) {
@@ -336,9 +318,6 @@ formulari.addEventListener('focusin', function (esdeveniment) {
   }
 });
 
-
-/* ---------- Botons del formulari amb el ratolí ---------- */
-
 // En fer clic a un botó, el camp actiu perd el focus i pot aparèixer un missatge
 // d'error que desplaça el botó abans que es completi el clic (i el clic es perd).
 // Evitem el canvi de focus en prémer el ratolí; amb teclat no canvia res.
@@ -349,7 +328,7 @@ formulari.querySelectorAll('button').forEach(function (boto) {
 });
 
 
-/* ---------- Botons de mostrar / amagar contrasenya ---------- */
+/* Botons de mostrar / amagar contrasenya */
 
 document.querySelectorAll('.mostra-text').forEach(function (boto) {
   boto.addEventListener('click', function () {
@@ -363,7 +342,7 @@ document.querySelectorAll('.mostra-text').forEach(function (boto) {
 });
 
 
-/* ---------- Esborrar ---------- */
+/* Esborrar */
 
 // Restableix camps, seleccions i missatges (els camps els buida el navegador)
 formulari.addEventListener('reset', function () {
@@ -383,7 +362,7 @@ formulari.addEventListener('reset', function () {
 });
 
 
-/* ---------- Enviar ---------- */
+/* Enviar  */
 
 formulari.addEventListener('submit', function (esdeveniment) {
   esdeveniment.preventDefault();
