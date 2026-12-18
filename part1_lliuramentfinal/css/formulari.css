@@ -1,10 +1,4 @@
-
-<<<<<<< Updated upstream
-  /* Variables que agrupen els colors i les tipografies que es reutilitzen amb var(). */ 
-:root {
-=======
  :root {   /*defineix els colors  */
->>>>>>> Stashed changes
   --blau: #2b6cb0;
   --groc: #f2c230;
   --verd: #3e9b5a;
