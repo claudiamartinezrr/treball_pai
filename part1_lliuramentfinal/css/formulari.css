@@ -3,6 +3,7 @@
    Els colors vénen dels contenidors de Barcelona.
    ========================================================= */
 
+  /* Variables que agrupen els colors i les tipografies que es reutilitzen amb var(). */ 
 :root {
   --blau: #2b6cb0;
   --groc: #f2c230;
