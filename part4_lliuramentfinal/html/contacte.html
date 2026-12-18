@@ -2,41 +2,67 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulari de contacte de demostració de Separa bé BCN.">
   <title>Contacte | Separa bé BCN</title>
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="logo" href="../index.html">♻️ Separa bé BCN</a>
-    <nav>
-      <a href="../index.html">Inici</a>
-      <a href="contenidors.html">Contenidors</a>
-      <a href="contacte.html" class="actiu">Contacte</a>
-    </nav>
+  <a class="skip" href="#contingut">Vés al contingut</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="logo" href="../index.html"><span class="logo-mark" aria-hidden="true">♻</span> Separa bé BCN</a>
+      <nav class="navigation" aria-label="Navegació principal">
+        <a href="../index.html">Inici</a>
+        <a href="../html/contenidors.html">Contenidors</a>
+        <a href="../html/mites.html">Mites i veritats</a>
+        <a href="../html/articles.html">Articles</a>
+        <a href="../html/contacte.html" aria-current="page">Contacte</a>
+      </nav>
+    </div>
   </header>
-
-  <main>
-    <h1>Contacte</h1>
-    <p>Som estudiants del Grau de Gestió de Ciutats Intel·ligents i Sostenibles de la UAB. Si tens algun dubte o suggeriment, escriu-nos.</p>
-
-    <form id="form-contacte" class="formulari">
-      <label for="nom">Nom</label>
-      <input type="text" id="nom">
-
-      <label for="correu">Correu electrònic</label>
-      <input type="text" id="correu">
-
-      <label for="missatge">Missatge</label>
-      <textarea id="missatge" rows="4"></textarea>
-
-      <p id="error" class="error"></p>
-      <button type="submit" class="boto">Envia</button>
-      <p id="confirmacio" class="confirmacio"></p>
-    </form>
+  <main id="contingut">
+    <div class="page-intro shell">
+      <h1>Contacte</h1>
+      <p>Tens un dubte o un suggeriment sobre la guia? Prova el formulari de contacte.</p>
+    </div>
+    <div class="shell contact-layout">
+      <form class="formulari" id="form-contacte">
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" required aria-describedby="error-nom">
+          <p class="field-error" id="error-nom"></p>
+        </div>
+        <div class="field">
+          <label for="correu">Correu electrònic</label>
+          <input type="email" id="correu" name="correu" autocomplete="email" required aria-describedby="error-correu">
+          <p class="field-error" id="error-correu"></p>
+        </div>
+        <div class="field">
+          <label for="missatge">Missatge</label>
+          <textarea id="missatge" name="missatge" rows="5" minlength="10" required aria-describedby="ajuda-missatge error-missatge"></textarea>
+          <p class="hint" id="ajuda-missatge">Mínim 10 caràcters.</p>
+          <p class="field-error" id="error-missatge"></p>
+        </div>
+        <button class="button button--primary" type="submit" disabled>Valida el missatge</button>
+        <p id="confirmacio" class="confirmation" role="status"></p>
+        <noscript><p>Activa JavaScript per validar el missatge.</p></noscript>
+      </form>
+      <aside class="contact-note">
+        <h2>Contacte de demostració</h2>
+        <p>El formulari comprova els camps al navegador. Si són correctes, mostra una confirmació sense enviar les dades.</p>
+      </aside>
+    </div>
   </main>
-
-  <footer>Separa bé BCN · Projecte acadèmic PAI (UAB) · No és un web oficial · Font: Ajuntament de Barcelona</footer>
-  <script src="../js/script.js"></script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Separa bé BCN</strong><br>Projecte acadèmic de PAI · UAB</p>
+      <div>
+        <a href="https://ajuntament.barcelona.cat/neteja-i-residus/ca">Neteja i Residus de Barcelona</a>
+        <a href="https://ecobcn0.wordpress.com/">Versió WordPress</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

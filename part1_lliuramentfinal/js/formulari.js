@@ -3,7 +3,7 @@
 // Signes especials acceptats a la contrasenya
 const SIGNES_ESPECIALS = '!@#$%&?';
 
-// Ordre dels camps: és l'ordre en què s'han d'anar emplenant
+// Ordre dels camps: ordre en què s'han d'anar emplenant
 const SEQUENCIA = ['nom', 'edat', 'codiPostal', 'correu', 'contrasenya', 'confirmacio', 'privacitat'];
 
 const formulari = document.getElementById('formulari');

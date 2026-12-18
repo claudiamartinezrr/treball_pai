@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qüestionari de tres preguntes sobre la separació de residus.">
+  <title>Mites i veritats | Separa bé BCN</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contingut">Vés al contingut</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="logo" href="../index.html"><span class="logo-mark" aria-hidden="true">♻</span> Separa bé BCN</a>
+      <nav class="navigation" aria-label="Navegació principal">
+        <a href="../index.html">Inici</a>
+        <a href="../html/contenidors.html">Contenidors</a>
+        <a href="../html/mites.html" aria-current="page">Mites i veritats</a>
+        <a href="../html/articles.html">Articles</a>
+        <a href="../html/contacte.html">Contacte</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contingut">
+    <div class="page-intro shell">
+      <h1>Mites i veritats</h1>
+      <p>Tria si cada afirmació és un mite o una veritat i llegeix-ne l’explicació.</p>
+    </div>
+    <div class="shell quiz" id="quiz">
+      <noscript><p>Activa JavaScript per veure el resultat de les respostes. També pots consultar la <a href="contenidors.html">guia de contenidors</a>.</p></noscript>
+      <section class="question" data-correcte="veritat">
+        <h2>1. Els pots de vidre van al contenidor verd.</h2>
+        <div class="choices" aria-label="Opcions de resposta">
+          <button type="button" class="button" data-resposta="mite" aria-pressed="false">Mite</button>
+          <button type="button" class="button" data-resposta="veritat" aria-pressed="false">Veritat</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+        <p class="explanation" hidden>Els pots i les ampolles de vidre són envasos. Separa els taps segons el material.</p>
+      </section>
+      <section class="question" data-correcte="mite">
+        <h2>2. Els brics van al contenidor blau perquè porten cartró.</h2>
+        <div class="choices" aria-label="Opcions de resposta">
+          <button type="button" class="button" data-resposta="mite" aria-pressed="false">Mite</button>
+          <button type="button" class="button" data-resposta="veritat" aria-pressed="false">Veritat</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+        <p class="explanation" hidden>Els brics són envasos i es dipositen al contenidor groc.</p>
+      </section>
+      <section class="question" data-correcte="veritat">
+        <h2>3. Les closques d’ou van al contenidor marró.</h2>
+        <div class="choices" aria-label="Opcions de resposta">
+          <button type="button" class="button" data-resposta="mite" aria-pressed="false">Mite</button>
+          <button type="button" class="button" data-resposta="veritat" aria-pressed="false">Veritat</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+        <p class="explanation" hidden>Les closques d’ou es recullen amb la fracció orgànica.</p>
+      </section>
+      <div class="quiz-summary">
+        <p id="marcador" role="status">0 de 3 respostes correctes.</p>
+        <button type="button" id="reinicia" class="button">Torna a començar</button>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Separa bé BCN</strong><br>Projecte acadèmic de PAI · UAB</p>
+      <div>
+        <a href="https://ajuntament.barcelona.cat/neteja-i-residus/ca">Neteja i Residus de Barcelona</a>
+        <a href="https://ecobcn0.wordpress.com/">Versió WordPress</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

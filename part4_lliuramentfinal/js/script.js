@@ -1,84 +1,110 @@
-// Separa bé BCN · Part 4 · JavaScript
+"use strict";
 
-// ---------- Cercador d'objectes (pàgina Contenidors) ----------
-const objectes = {
-  "ampolla de plàstic": "contenidor groc",
-  "bossa de plàstic": "contenidor groc",
-  "llauna": "contenidor groc",
-  "bric": "contenidor groc",
-  "paper d'alumini": "contenidor groc",
-  "caixa de cartró": "contenidor blau",
-  "diari": "contenidor blau",
-  "revista": "contenidor blau",
-  "sobre": "contenidor blau",
-  "ampolla de vidre": "contenidor verd",
-  "pot de vidre": "contenidor verd",
-  "closca d'ou": "contenidor marró",
-  "marro del cafè": "contenidor marró",
-  "tovalló brut": "contenidor marró",
-  "restes de menjar": "contenidor marró",
-  "burilla": "contenidor gris",
-  "compresa": "contenidor gris",
-  "bolquer": "contenidor gris",
-  "pila": "punt verd",
-  "bombeta": "punt verd",
-  "pintura": "punt verd",
-  "roba": "punt verd"
-};
+// Mostra l'explicació de cada pregunta i torna a calcular el marcador.
+const quiz = document.getElementById("quiz");
 
-const formCercador = document.getElementById("form-cercador");
+if (quiz) {
+  const preguntes = quiz.querySelectorAll(".question");
+  const marcador = document.getElementById("marcador");
 
-if (formCercador) {
-  const camp = document.getElementById("objecte");
-  const resultat = document.getElementById("resultat");
-  const llista = document.getElementById("llista-objectes");
-
-  // Omple els suggeriments del camp de text
-  for (const nom in objectes) {
-    const opcio = document.createElement("option");
-    opcio.value = nom;
-    llista.appendChild(opcio);
+  function actualitzaMarcador() {
+    const correctes = quiz.querySelectorAll('[data-encertada="true"]').length;
+    marcador.textContent = `${correctes} de ${preguntes.length} respostes correctes.`;
   }
 
-  // Quan s'envia el formulari, busca l'objecte i mostra la resposta
-  formCercador.addEventListener("submit", function (esdeveniment) {
-    esdeveniment.preventDefault(); // evita que es recarregui la pàgina
-    const text = camp.value.trim().toLowerCase();
+  preguntes.forEach((pregunta) => {
+    const opcions = pregunta.querySelectorAll("[data-resposta]");
+    const feedback = pregunta.querySelector(".feedback");
+    const explicacio = pregunta.querySelector(".explanation");
 
-    if (text === "") {
-      resultat.textContent = "Escriu el nom d'un objecte.";
-    } else if (Object.hasOwn(objectes, text)) {
-      resultat.textContent = "Va al " + objectes[text] + ".";
-    } else {
-      resultat.textContent = "Encara no tenim aquest objecte. Prova amb un dels suggeriments.";
-    }
+    opcions.forEach((opcio) => {
+      opcio.addEventListener("click", () => {
+        const encert = opcio.dataset.resposta === pregunta.dataset.correcte;
+        pregunta.dataset.encertada = encert;
+        opcions.forEach((boto) => boto.setAttribute("aria-pressed", boto === opcio));
+        feedback.textContent = encert ? "Resposta correcta." : "Resposta incorrecta.";
+        explicacio.hidden = false;
+        actualitzaMarcador();
+      });
+    });
+  });
+
+  document.getElementById("reinicia").addEventListener("click", () => {
+    preguntes.forEach((pregunta) => {
+      delete pregunta.dataset.encertada;
+      pregunta.querySelector(".feedback").textContent = "";
+      pregunta.querySelector(".explanation").hidden = true;
+      pregunta.querySelectorAll("[data-resposta]").forEach((opcio) => {
+        opcio.setAttribute("aria-pressed", "false");
+      });
+    });
+    actualitzaMarcador();
   });
 }
 
-// ---------- Formulari de contacte validat (pàgina Contacte) ----------
-const formContacte = document.getElementById("form-contacte");
+// Filtra els articles segons la categoria que s'ha seleccionat.
+const filtres = document.getElementById("filtres");
 
-if (formContacte) {
+if (filtres) {
+  const botons = filtres.querySelectorAll("[data-filtre]");
+  const articles = document.querySelectorAll(".article-card[data-categoria]");
+  const resultats = document.getElementById("resultats-articles");
+
+  function mostraCategoria(categoria) {
+    let visibles = 0;
+    articles.forEach((article) => {
+      const visible = categoria === "tots" || article.dataset.categoria === categoria;
+      article.hidden = !visible;
+      if (visible) visibles++;
+    });
+    botons.forEach((boto) => boto.setAttribute("aria-pressed", boto.dataset.filtre === categoria));
+    resultats.textContent = `${visibles} ${visibles === 1 ? "article" : "articles"}`;
+  }
+
+  botons.forEach((boto) => {
+    boto.addEventListener("click", () => mostraCategoria(boto.dataset.filtre));
+  });
+  const entrada = new URLSearchParams(location.search).get("categoria");
+  const inicial = [...botons].find((boto) => boto.dataset.filtre === entrada);
+  mostraCategoria(inicial ? inicial.dataset.filtre : "tots");
+  filtres.hidden = false;
+}
+
+// Valida el formulari de contacte al navegador i mostra els avisos al costat de cada camp.
+const contacte = document.getElementById("form-contacte");
+
+if (contacte) {
   const nom = document.getElementById("nom");
   const correu = document.getElementById("correu");
   const missatge = document.getElementById("missatge");
-  const error = document.getElementById("error");
   const confirmacio = document.getElementById("confirmacio");
 
-  formContacte.addEventListener("submit", function (esdeveniment) {
-    esdeveniment.preventDefault();
+  contacte.addEventListener("submit", (event) => {
+    event.preventDefault();
     confirmacio.textContent = "";
+    const domini = correu.value.trim().split("@")[1] || "";
+    const errors = [
+      [nom, nom.value.trim() ? "" : "Escriu el teu nom."],
+      [correu, correu.validity.valid && domini.includes(".") && !domini.endsWith(".") ? "" : "Escriu un correu vàlid, com ara nom@example.com."],
+      [missatge, missatge.value.trim().length >= 10 ? "" : "Escriu un missatge de 10 caràcters o més."]
+    ];
 
-    if (nom.value.trim() === "") {
-      error.textContent = "Escriu el teu nom.";
-    } else if (!correu.value.includes("@") || !correu.value.includes(".")) {
-      error.textContent = "Escriu un correu electrònic vàlid.";
-    } else if (missatge.value.trim().length < 10) {
-      error.textContent = "El missatge ha de tenir almenys 10 caràcters.";
-    } else {
-      error.textContent = "";
-      confirmacio.textContent = "Gràcies, " + nom.value.trim() + "! El missatge és correcte (no s'envia a cap servidor).";
-      formContacte.reset();
+    errors.forEach(([camp, error]) => {
+      camp.setAttribute("aria-invalid", Boolean(error));
+      document.getElementById(`error-${camp.id}`).textContent = error;
+    });
+
+    const primerError = errors.find(([, error]) => error);
+    if (primerError) {
+      primerError[0].focus();
+      return;
     }
+
+    confirmacio.textContent = `Gràcies, ${nom.value.trim()}! Les dades del formulari són correctes.`;
+    contacte.reset();
+    errors.forEach(([camp]) => camp.removeAttribute("aria-invalid"));
   });
+
+  contacte.noValidate = true;
+  contacte.querySelector('[type="submit"]').disabled = false;
 }
